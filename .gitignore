@@ -6,6 +6,7 @@ PLAN.md
 
 # Connector package built for submission
 workbuddy-connector/*.zip
+workbuddy-mcp-connector/*.zip
 
 # The plugin as built, with the CLI inside (workbuddy-plugin/dev/build.mjs)
 workbuddy-plugin/dist/

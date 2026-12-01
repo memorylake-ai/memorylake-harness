@@ -1,0 +1,38 @@
+{
+  "name": "MemoryLake",
+  "name_zh": "MemoryLake",
+  "name_en": "MemoryLake",
+  "description": "Use MemoryLake as your AI's long-term memory: recall your facts and files, analyze documents, and save what matters.",
+  "description_zh": "使用 MemoryLake 作为 AI 的长期记忆：跨会话召回个人事实与偏好，检索并分析资料库中的文档与表格，记住新的重要信息。",
+  "description_en": "Use MemoryLake as your AI's long-term memory: recall facts and preferences across sessions, search and analyze documents and spreadsheets in your library, and remember what matters.",
+  "source": "memorylake",
+  "type": "mcp",
+  "auth_mode": "server-side",
+  "version": "1.0.2",
+  "minWorkbuddyVersion": "4.24.0",
+  "examples_zh": [
+    "使用 MemoryLake 看看我的资料库里都有哪些文件",
+    "使用 MemoryLake 帮我找一下关于招聘流程的资料",
+    "使用 MemoryLake 统计一下销售报表里各地区的总销售额",
+    "使用 MemoryLake 记住：我偏好用 VS Code，周报每周五下午发",
+    "使用 MemoryLake 查一下我之前说过的项目截止日期是哪天",
+    "使用 MemoryLake 的公共数据集，找几篇最近关于 AI 智能体长期记忆的学术论文"
+  ],
+  "examples_en": [
+    "Use MemoryLake to list the files in my library",
+    "Use MemoryLake to find material about our hiring process",
+    "Use MemoryLake to sum total sales by region in the sales report",
+    "Use MemoryLake to remember: I prefer VS Code and send weekly reports on Friday afternoons",
+    "Use MemoryLake to look up the project deadline I mentioned before",
+    "Use MemoryLake's public datasets to find recent academic papers on long-term memory for AI agents"
+  ],
+  "server_auth": {
+    "auth_type": "mcp_oauth",
+    "data": {
+      "mcp_oauth": {
+        "server_url": "https://app.memorylake.cn/memorylake/mcp/v2",
+        "scopes": "memlake:read memlake:write"
+      }
+    }
+  }
+}

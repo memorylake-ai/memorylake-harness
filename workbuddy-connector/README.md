@@ -16,7 +16,7 @@ Nothing needs to be installed beforehand.
 | Integration | Where | What it gives |
 | --- | --- | --- |
 | Plugin | [`workbuddy-plugin/`](../workbuddy-plugin/) | Everything in one install: automatic memory through hooks, the CLI inside the plugin, the same sign-in page and skills |
-| MCP connector (`source: memorylake`) | the `memorylake-mcp` repository | Memory and library tools over MCP, cloud OAuth |
+| MCP connector (`source: memorylake`) | [`workbuddy-mcp-connector/`](../workbuddy-mcp-connector/) | Memory and library tools over MCP, cloud OAuth |
 | CLI connector (`source: memorylake`) | this directory | The whole CLI surface on demand: memory, workspaces, projects, files, team and access |
 
 A connector has no hooks, so by itself the agent reaches for the CLI only
