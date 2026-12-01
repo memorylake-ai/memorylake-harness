@@ -13,12 +13,16 @@
   "examples_zh": [
     "把我在 WorkBuddy 里已有的记忆同步到 MemoryLake",
     "使用 MemoryLake 的公共数据集，查一下英伟达最近一个季度的财报，总结营收和利润",
-    "使用 MemoryLake 的公共数据集，看看特斯拉近三个月的股价走势，算一下涨跌幅和波动"
+    "使用 MemoryLake 的公共数据集，看看特斯拉近三个月的股价走势，算一下涨跌幅和波动",
+    "使用 MemoryLake 的公共数据集，找几篇近一年关于大模型长期记忆的论文，概括它们的方法",
+    "使用 MemoryLake 的公共数据集，找几项近两年关于固态电池的美国专利，说说各自解决了什么问题"
   ],
   "examples_en": [
     "Sync the memories I already have in WorkBuddy to MemoryLake",
     "Use MemoryLake's public datasets to look up NVIDIA's latest quarterly report and summarize revenue and profit",
-    "Use MemoryLake's public datasets to check Tesla's stock price over the last three months and work out the change and volatility"
+    "Use MemoryLake's public datasets to check Tesla's stock price over the last three months and work out the change and volatility",
+    "Use MemoryLake's public datasets to find a few papers from the past year on long-term memory for large language models and summarize their methods",
+    "Use MemoryLake's public datasets to find a few US patents from the past two years on solid-state batteries and explain what problem each one solves"
   ],
   "server_auth": {
     "auth_type": "mcp_oauth",
