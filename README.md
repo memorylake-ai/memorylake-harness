@@ -20,6 +20,7 @@ to the international endpoint.)
 | [`qwenwork-plugin/`](qwenwork-plugin/) | QwenWork | working — search-first reminder every turn, per-turn conversation sync, session status; the QwenWork agent installs it from this repo |
 | [`workbuddy-plugin/`](workbuddy-plugin/) | WorkBuddy | working — one install with everything: search-first recall every turn (reminder + gate), per-turn conversation sync, attached files, the CLI inside the plugin, a sign-in page it opens itself |
 | [`workbuddy-connector/`](workbuddy-connector/) | WorkBuddy | built, awaiting listing — CLI + Skill connector for WorkBuddy's connector market: sign-in page, CLI install and upgrade, skills for recall, memory and access; recall is up to the agent |
+| [`workbuddy-mcp-connector/`](workbuddy-mcp-connector/) | WorkBuddy | published — MCP connector for WorkBuddy's connector market: OAuth sign-in in the browser, memory and library tools over MCP, nothing installed on the machine; recall is up to the agent |
 
 <p align="center">
   <img src=".github/assets/readme-agents.png" alt="All your agents flow into one MemoryLake: Claude Code, Codex, DeepSeek Harness, opencode, QwenPaw, QwenWork and WorkBuddy around a single MemoryLake" width="100%">
@@ -119,6 +120,13 @@ is complete alone. With both installed the plugin's hooks act and the
 connector's stand down. Both use the same
 CLI login on a machine. See
 [`workbuddy-connector/README.md`](workbuddy-connector/README.md).
+
+The **MCP connector** in
+[`workbuddy-mcp-connector/`](workbuddy-mcp-connector/) needs nothing on the
+machine: connecting it signs in to MemoryLake with OAuth and gives the agent
+MemoryLake's memory and library tools over MCP. It has no hooks, so recall
+is up to the agent. See
+[`workbuddy-mcp-connector/README.md`](workbuddy-mcp-connector/README.md).
 
 ## From the terminal
 

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "memorylake": {
+      "type": "streamableHttp",
+      "url": "https://app.memorylake.cn/memorylake/mcp/v2",
+      "timeout": 30000
+    }
+  }
+}
