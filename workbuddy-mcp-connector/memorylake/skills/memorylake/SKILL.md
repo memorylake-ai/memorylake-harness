@@ -4,8 +4,8 @@ description: 推荐每次回答前尽量先查 MemoryLake：用户的偏好、�
 metadata:
   ai.workbuddy.version: 1.0.2
   ai.workbuddy.author: MemoryLake
-  ai.workbuddy.description_zh: "使用 MemoryLake 作为 AI 的长期记忆：跨会话召回个人事实与偏好，检索并分析资料库中的文档与表格，记住新的重要信息。"
-  ai.workbuddy.description_en: "Use MemoryLake as your AI's long-term memory: recall facts and preferences across sessions, search and analyze documents and spreadsheets in your library, and remember what matters."
+  ai.workbuddy.description_zh: "使用 MemoryLake 作为 AI 的长期记忆：跨会话召回事实与偏好，分析资料库中的文档与表格，记住重要信息；还能查询论文、临床试验、药物、行情、财报、宏观经济和专利七类公共数据。"
+  ai.workbuddy.description_en: "Use MemoryLake as your AI's long-term memory: recall facts, analyze your files and remember what matters. Also search papers, clinical trials, drugs, markets, financials, economic data and patents."
 ---
 
 # MemoryLake 使用指南
