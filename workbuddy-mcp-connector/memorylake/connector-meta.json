@@ -8,7 +8,7 @@
   "source": "memorylake",
   "type": "mcp",
   "auth_mode": "server-side",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minWorkbuddyVersion": "4.24.0",
   "examples_zh": [
     "把我在 WorkBuddy 里已有的记忆同步到 MemoryLake",
