@@ -1,6 +1,6 @@
 {
   "name": "memorylake",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "Cross-device long-term memory for Codex, backed by MemoryLake",
   "author": {
     "name": "MemoryLake"

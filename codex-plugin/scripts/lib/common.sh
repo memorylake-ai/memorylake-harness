@@ -374,8 +374,77 @@ ml_project_ids() {
 # rollout_summaries/*.md and aggregated into MEMORY.md by a background
 # pipeline, not written by the model through tool calls — which is why the
 # write side hooks Stop and scans for changes instead of intercepting writes.
+#
+# The tree has two generations in sibling directories: `memories` (v1) and
+# `memories_v2`. This mirrors the choice Codex itself makes (measured on
+# 0.180.0): an explicit `[memories] version` wins; otherwise a home that has no
+# v1 directory runs v2, unless `dual_write = false` opts out; everything else
+# stays on v1. Reading only `memories` made sync a silent no-op for every
+# profile created after v2 became the default.
+#
+# Exactly ONE directory is returned, never both: under `dual_write` Codex
+# summarizes the same sessions into each, so scanning both would upload every
+# session twice.
 ml_codex_memories_dir() {
-  printf '%s' "${CODEX_HOME:-$HOME/.codex}/memories"
+  local home="${CODEX_HOME:-$HOME/.codex}" version
+  version=$(ml_codex_memories_setting "$home/config.toml" version)
+  if [ -z "$version" ] && [ ! -e "$home/memories" ] \
+      && [ "$(ml_codex_memories_setting "$home/config.toml" dual_write)" != "false" ]; then
+    version=v2
+  fi
+  case "$version" in
+    v2) printf '%s' "$home/memories_v2" ;;
+    *) printf '%s' "$home/memories" ;;
+  esac
+}
+
+# Read one scalar from the `memories` table of Codex's config.toml, or nothing.
+#
+# Not a TOML parser: it knows the three ways to spell a key in one top-level
+# table (`[memories]` section, `memories.key = ...`, `memories = { ... }`),
+# which is all the caller needs without adding a dependency.
+ml_codex_memories_setting() { # $1=config.toml $2=key
+  [ -f "$1" ] || return 0
+  awk -v want="$2" '
+    function scalar(v) {
+      sub(/^[ \t]+/, "", v)
+      if (v ~ /^"/) { v = substr(v, 2); sub(/".*/, "", v) }
+      else if (v ~ /^\047/) { v = substr(v, 2); sub(/\047.*/, "", v) }
+      else { sub(/[ \t]*[#,}].*/, "", v); sub(/[ \t]+$/, "", v) }
+      return v
+    }
+    { sub(/\r$/, "") }
+    /^[ \t]*(#|$)/ { next }
+    /^[ \t]*\[\[?[^],]*\]\]?[ \t]*(#.*)?$/ {
+      section = $0
+      sub(/\][ \t]*(#.*)?$/, "", section)
+      sub(/^[ \t]*\[/, "", section)
+      gsub(/[ \t"\047]/, "", section)
+      next
+    }
+    {
+      eq = index($0, "=")
+      if (eq == 0) next
+      key = substr($0, 1, eq - 1)
+      gsub(/[ \t"\047]/, "", key)
+      val = substr($0, eq + 1)
+      if ((section == "memories" && key == want) \
+          || (section == "" && key == "memories." want)) {
+        print scalar(val)
+        exit
+      }
+      if (section == "" && key == "memories" && val ~ /^[ \t]*\{/) {
+        sub(/^[ \t]*\{/, "", val)
+        n = split(val, parts, ",")
+        for (i = 1; i <= n; i++) {
+          eq = index(parts[i], "=")
+          key = substr(parts[i], 1, eq - 1)
+          gsub(/[ \t"\047]/, "", key)
+          if (key == want) { print scalar(substr(parts[i], eq + 1)); exit }
+        }
+      }
+    }
+  ' "$1" 2>/dev/null
 }
 
 # Per-session scratch directory (shared with the Claude Code plugin).
