@@ -3,8 +3,9 @@
 # background.
 #
 # Codex memories are not written by the model through tool calls: an engine
-# pipeline summarizes each session into ~/.codex/memories/rollout_summaries/
-# and aggregates them into MEMORY.md. There is therefore no tool-call moment
+# pipeline summarizes each session into rollout_summaries/ under its memory
+# directory (~/.codex/memories or memories_v2, see ml_codex_memories_dir) and
+# aggregates them into MEMORY.md. There is therefore no tool-call moment
 # to intercept (the claude-plugin approach); instead this hook runs at every
 # turn end and uploads whatever per-session summaries changed.
 #

@@ -4,10 +4,11 @@ Cross-device long-term memory for [Codex](https://developers.openai.com/codex),
 backed by MemoryLake via the `memorylake` CLI.
 
 Codex already keeps its own memory — an engine pipeline that summarizes each
-session into `~/.codex/memories/`. But that memory lives on **one machine, for
-one client**. This plugin connects it to MemoryLake: session summaries flow up
-automatically, and memories written anywhere else — another machine, Claude
-Code, mobile or web clients — become searchable from inside Codex.
+session into `~/.codex/memories/` (`~/.codex/memories_v2/` on newer profiles).
+But that memory lives on **one machine, for one client**. This plugin connects
+it to MemoryLake: session summaries flow up automatically, and memories written
+anywhere else — another machine, Claude Code, mobile or web clients — become
+searchable from inside Codex.
 
 The Claude Code sibling lives at [`../claude-plugin/`](../claude-plugin/).
 **Both harnesses share one identity**: the same global config, the same
@@ -25,7 +26,9 @@ codex plugin add memorylake@memorylake
 
 Then — **required** — trust the plugin's hooks: run `/hooks` inside a Codex
 session, review the two hooks, and mark them trusted. Non-managed hooks do not
-run until you do; the plugin silently does nothing without it.
+run until you do; the plugin silently does nothing without it. Codex ties that
+trust to the plugin's contents, so **review and trust the hooks again after
+every plugin update**.
 
 Then set up MemoryLake itself — just ask Codex:
 
@@ -60,7 +63,7 @@ query-writing contract, result-reading guidance, and the
 "failure is not emptiness" rule are shared with the Claude Code plugin.
 
 **Sync.** A `Stop` hook runs after each turn, cheaply detects which session
-summaries under `~/.codex/memories/` changed (hash comparison, ~0.5s), and
+summaries in Codex's memory directory changed (hash comparison, ~0.5s), and
 detaches a background worker to upload them — Codex has no async hooks yet,
 so the hook backgrounds itself rather than holding up your next prompt. Each
 summary is routed by the `cwd:` in its metadata header to the **same
@@ -71,6 +74,20 @@ notes) go to a shared `codex-memories` project. A failed background sync
 leaves a marker that the next turn's hook reports out loud. Aggregate files
 (`MEMORY.md`, `raw_memories.md`) are deliberately not synced — they duplicate
 the summaries and would re-index hundreds of KB on every change.
+
+**Which memory directory.** Codex has two generations of memory, and the
+plugin follows the same rule Codex uses to pick one:
+
+| Codex profile | Directory synced |
+| --- | --- |
+| `version` set under `[memories]` in `config.toml` | `v1`: `~/.codex/memories/`, `v2`: `~/.codex/memories_v2/` |
+| no `version`, `~/.codex/memories/` exists | `~/.codex/memories/` |
+| no `version`, `~/.codex/memories/` does not exist | `~/.codex/memories_v2/` (`~/.codex/memories/` if `dual_write = false`) |
+
+Only one directory is ever synced. With `dual_write` on, Codex summarizes the
+same sessions into both, and syncing both would upload everything twice. The
+plugin reads `config.toml` only: a version passed to a single run with
+`codex -c memories.version=...` is not seen.
 
 The **first** sync uploads the summaries that already exist on disk, not just
 future ones — which is why the setup skill keeps `sync_on_write` off until it

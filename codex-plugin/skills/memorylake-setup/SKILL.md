@@ -153,7 +153,15 @@ project identity (derived from each summary's `cwd:` header — the repo's
 normalized remote URL like `github.com-acme-foo`, or its dash-folded path
 when it has no remote; `codex-memories` holds unattributable extension
 notes), and the file count.
-Show it to the user and let them decide:
+
+The script reads the memory directory Codex is using: `~/.codex/memories/`, or
+`~/.codex/memories_v2/` on newer profiles. **No output means there is nothing
+to upload yet**, which is normal on a fresh machine: Codex writes a summary
+only after a session has been idle for a while, and only when its `memories`
+feature is on. Check with `codex features list | grep '^memories '`; if it says
+`false`, tell the user sync has nothing to work with until they turn it on.
+
+Show the preview to the user and let them decide:
 
 - **Exclude some projects** → add path prefixes to `sync_deny` in
   `~/.memorylake/harness/config.md` (comma-separated, `~` allowed), then
@@ -173,7 +181,9 @@ in Claude Code.
 The plugin's hooks (status line, memory sync) do not run until trusted.
 Tell the user to run `/hooks` in Codex, review the two memorylake hooks, and
 mark them trusted. This cannot be done for them — it is a deliberate security
-gate.
+gate. Codex ties the trust to the plugin's contents, so it has to be repeated
+after every plugin update; if sync or the status line stops working after an
+update, check this first.
 
 ## Stage 5 — Verify
 
